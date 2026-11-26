@@ -47,6 +47,14 @@ refuses "herdr-pane://app/"
 refuses "herdr-pane://elsewhere/t7"
 refuses "https://herdr.invalid/pane/w1:p1"
 
+echo "an address that is not a terminal address runs nothing, however it is encoded"
+refuses "herdr-pane://app/--help"
+refuses "herdr-pane://app/%2D%2Dhelp"
+refuses "herdr-pane://app/vps%2Fextra%2Ft7"
+refuses "herdr-pane://app/vps/t7%0A"
+refuses "herdr-pane://app/-vps/t7"
+refuses "herdr-pane://app/notaterminal"
+
 echo "a failure to focus is the handler's failure"
 printf '#!/usr/bin/env bash\necho "no Herdr window" >&2\nexit 1\n' >"$SCRATCH/bin/herdr-app"
 if python3 -B "$ROOT/open_app_link.py" "herdr-pane://app/t7" 2>/dev/null; then

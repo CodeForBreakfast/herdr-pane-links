@@ -11,16 +11,19 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
-ADDRESS = re.compile(r"/(?P<address>[^/]+(?:/[^/]+)?)")
+TERMINAL_ADDRESS = re.compile(r"(?:[A-Za-z0-9][A-Za-z0-9._ -]*/)?t[0-9]+")
 
 
 def parse_link(url):
-    """Return the terminal address an app pane link names, or None for any other link."""
+    """Return the terminal address an app pane link names, or None for any other link.
+
+    Any web page can open a link, so the address is checked after it is decoded.
+    """
     parts = urlsplit(url)
     if (parts.scheme, parts.netloc, parts.query, parts.fragment) != ("herdr-pane", "app", "", ""):
         return None
-    match = ADDRESS.fullmatch(parts.path)
-    return unquote(match["address"]) if match else None
+    address = unquote(parts.path.removeprefix("/"))
+    return address if TERMINAL_ADDRESS.fullmatch(address) else None
 
 
 def main(argv):
