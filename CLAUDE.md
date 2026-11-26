@@ -8,6 +8,8 @@ send its user that link instead of written directions to the pane.
 
 - The link format that names a pane.
 - The plugin's handler, which focuses the named pane on a Ctrl-click.
+- The link format that names a pane in the Herdr desktop app, and the
+  operating-system handler that focuses that pane when the link is opened.
 - Building, testing and releasing the plugin, and its listing on the herdr
   marketplace through the `herdr-plugin` GitHub topic.
 

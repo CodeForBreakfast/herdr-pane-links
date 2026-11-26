@@ -73,6 +73,47 @@ on a custom-scheme link.
   closed and the server then restarts, the next new workspace reuses its id.
   An old link into the closed workspace can then name a pane in the new one.
 
+## A link to a pane in the Herdr desktop app
+
+The Herdr desktop app names a terminal by its address, the value of
+`HC_TERMINAL_ID` inside it, such as `t7`, or `vps/t7` for a terminal on
+another machine. A link to the app's pane for that terminal is:
+
+```text
+herdr-pane://app/<address>
+```
+
+A process in an app terminal builds its own link like this:
+
+```bash
+echo "herdr-pane://app/$HC_TERMINAL_ID"
+```
+
+The link is for opening from outside the app, such as from a browser or a
+reminder. Inside the app, a Ctrl-click on the bare address already shows the
+terminal. Opening the link focuses the pane that shows the terminal, through
+`herdr-app do pane.focus`. A bare address names a terminal on the computer the
+app runs on, so send a link that names the machine when it may be opened on
+another computer.
+
+`open_app_link.py` is the handler. It takes the link as its only argument and
+needs `python3` and `herdr-app` on `PATH`. Register it with the operating
+system as the handler for the `herdr-pane` scheme. On Linux that is a desktop
+entry such as this one, installed under `~/.local/share/applications` and made
+the default with `xdg-mime default herdr-pane-link.desktop
+x-scheme-handler/herdr-pane`:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Herdr pane link
+Exec=python3 /path/to/herdr-pane-links/open_app_link.py %u
+MimeType=x-scheme-handler/herdr-pane;
+NoDisplay=true
+```
+
+The handler fails without focusing anything when no app window is open.
+
 ## Install
 
 The plugin needs herdr 0.9.3 or later and `python3`, on Linux or macOS.
@@ -102,4 +143,11 @@ alone. It needs `jq`, and `script` from util-linux to attach a herdr client.
 
 ```bash
 tests/e2e.sh
+```
+
+`tests/app_link.sh` opens app pane links with a stand-in `herdr-app` that
+records what it was asked, so it needs no app window.
+
+```bash
+tests/app_link.sh
 ```
