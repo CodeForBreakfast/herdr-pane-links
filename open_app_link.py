@@ -11,7 +11,8 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
-TERMINAL_ADDRESS = re.compile(r"(?:[A-Za-z0-9][A-Za-z0-9._ -]*/)?t[0-9]+")
+# herdr-core writes a terminal's number in digits and consonants other than l.
+TERMINAL_ADDRESS = re.compile(r"(?:[A-Za-z0-9][A-Za-z0-9._ -]*/)?t[0-9bcdfghjkmnpqrstvwxyz]+")
 
 
 def parse_link(url):

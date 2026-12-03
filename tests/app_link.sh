@@ -36,6 +36,10 @@ refuses() {
 echo "a link to a terminal on this computer focuses it"
 focuses_terminal "herdr-pane://app/t7" t7
 
+echo "a link to a terminal whose id has letters focuses it"
+focuses_terminal "herdr-pane://app/t1b" t1b
+focuses_terminal "herdr-pane://app/vps/t14w" vps/t14w
+
 echo "a link to a terminal on another machine focuses it"
 focuses_terminal "herdr-pane://app/vps/t7" vps/t7
 
@@ -54,6 +58,7 @@ refuses "herdr-pane://app/vps%2Fextra%2Ft7"
 refuses "herdr-pane://app/vps/t7%0A"
 refuses "herdr-pane://app/-vps/t7"
 refuses "herdr-pane://app/notaterminal"
+refuses "herdr-pane://app/tab"
 
 echo "a failure to focus is the handler's failure"
 printf '#!/usr/bin/env bash\necho "no Herdr window" >&2\nexit 1\n' >"$SCRATCH/bin/herdr-app"
